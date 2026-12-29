@@ -1,0 +1,102 @@
+# Основной мир, где работают приваты (Незер и Энд не поддерживаются)
+main-world: world
+
+# Радиус региона в каждую сторону от мишени (по группам)
+sizes:
+  default: 30
+  vip: 40
+  premium: 50
+  kuzya: 75
+  staff: 75
+
+# Максимум участников в одном регионе
+max-members: 36
+
+# Защита территории вокруг спавна мира (радиус в блоках, 0 = выключено).
+# Там нельзя строить/ломать (кроме игроков с правом region.bypass),
+# и нельзя ставить мишень так, чтобы регион заходил на эту территорию.
+spawn-protection-radius: 30
+
+# Как часто (сек) проверять смену группы у игроков онлайн
+sync-interval-seconds: 5
+
+# ---------------- Кланы ----------------
+# Цены: coins — коины, donate — в центах ($1 = 100). ЛКМ в меню платит коинами, ПКМ — донатом.
+clan:
+  create-cost: 250000      # создание клана (коины)
+  name-max: 8              # длина имени без цветовых кодов
+  start-slots: 5
+  max-slots: 40
+  slot-price: {coins: 50000, donate: 100}
+  base-radius: 50          # стартовый радиус базы
+  base-max-radius: 150
+  expand-price: {coins: 10000, donate: 25}   # за +1 блок в каждую сторону
+  fly-price: {coins: 250000, donate: 500}
+  invuln-price: {coins: 500000, donate: 1000}
+  flag-price: {coins: 100000, donate: 200}   # каждая настройка базы (PvP, день, мобы...)
+  money-perk:
+    step: 0.05             # +5% за уровень
+    max-level: 5           # итого x1.25
+    price: {coins: 100000, donate: 200}
+
+# ---------------- Улучшения ----------------
+hearts:
+  max: 3
+  prices: [50000, 150000, 400000]   # цена 1-го, 2-го, 3-го сердца (коины)
+
+# Эффекты региона для владельца и участников, стоящих внутри.
+# donate > 0 — эффект можно купить и за $ (центы). type — название эффекта Minecraft (speed, regeneration...)
+effects:
+  SPEED:
+    name: "&bСкорость"
+    icon: SUGAR
+    type: speed
+    amp: 0
+    coins: 100000
+    desc: "Быстрее бегать по региону."
+  JUMP:
+    name: "&aПрыгучесть"
+    icon: RABBIT_FOOT
+    type: jump_boost
+    amp: 1
+    coins: 60000
+    desc: "Прыгаешь выше."
+  NIGHT_VISION:
+    name: "&9Ночное зрение"
+    icon: GOLDEN_CARROT
+    type: night_vision
+    amp: 0
+    coins: 40000
+    desc: "Видно в темноте."
+  REGEN:
+    name: "&cРегенерация"
+    icon: GHAST_TEAR
+    type: regeneration
+    amp: 0
+    coins: 250000
+    donate: 300
+    desc: "Здоровье восстанавливается."
+  STRENGTH:
+    name: "&4Сила"
+    icon: BLAZE_POWDER
+    type: strength
+    amp: 0
+    coins: 500000
+    donate: 500
+    desc: "Больше урона в регионе."
+  HASTE:
+    name: "&eСпешка"
+    icon: GOLDEN_PICKAXE
+    type: haste
+    amp: 1
+    coins: 400000
+    donate: 400
+    desc: "Быстрее копать."
+  RESISTANCE:
+    name: "&7Сопротивление"
+    icon: IRON_CHESTPLATE
+    type: resistance
+    amp: 0
+    coins: 600000
+    donate: 600
+    desc: "Меньше получаешь урона."
