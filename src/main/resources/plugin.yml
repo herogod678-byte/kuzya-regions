@@ -1,0 +1,32 @@
+name: KuzyaRegions
+version: 1.1.0
+softdepend: [KuzyaShop]
+main: ru.kuzya.regions.KuzyaRegions
+api-version: '1.21'
+description: Приват-регионы по мишени
+commands:
+  region:
+    description: Приват-регион
+    aliases: [privat]
+    usage: /region help
+  polet:
+    description: Полёт в своём регионе (Premium и выше)
+    usage: /polet
+  neuyaz:
+    description: Неуязвимость в своём регионе (КУЗЯ)
+    usage: /neuyaz
+  clan:
+    description: Кланы
+    aliases: [clans, клан]
+    usage: /clan
+permissions:
+  region.tier.vip:
+    default: false
+  region.tier.premium:
+    default: false
+  region.tier.kuzya:
+    default: false
+  region.staff:
+    default: false
+  region.bypass:
+    default: op
